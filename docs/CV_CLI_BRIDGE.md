@@ -8,14 +8,14 @@ définie dans l'environnement remplace cet ordre pour tous les rôles CV.
 <!-- routage:debut — généré par `python -m tools.routing_table`, ne pas éditer à la main -->
 | Rôle | Ordre d'essai (principal, puis secours) |
 |---|---|
-| Filtrage des annonces (`job_offer_analyzer`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-sol` (low) → glm `glm-5.3` |
-| Analyse de l'annonce (plan du CV, famille de poste) (`cv_job_analyzer`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-sol` (low) → glm `glm-5.3` |
-| Rédaction du CV (`cv_creator`) | codex_cli `gpt-5.6-terra` (medium) → glm `glm-5.3` → deepseek `deepseek-v4-flash` |
-| Vérification de véracité (`cv_truth_checker`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-sol` (medium) → glm `glm-5.3` |
-| Juge qualité (`cv_quality_checker`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-sol` (medium) → glm `glm-5.3` |
-| Correction (révision) (`cv_style_reviser`) | codex_cli `gpt-5.6-terra` (medium) → glm `glm-5.3` → deepseek `deepseek-v4-flash` |
-| Lettre de motivation (`agent_redacteur_lettres`) | codex_cli `gpt-5.6-sol` (medium) → glm `glm-5.3` → deepseek `deepseek-v4-flash` |
-| Vérification d'entreprise (`company_verifier`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-sol` (medium) → glm `glm-5.3` |
+| Filtrage des annonces (`job_offer_analyzer`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-luna` (low) → glm `glm-5.3` |
+| Analyse de l'annonce (plan du CV, famille de poste) (`cv_job_analyzer`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-luna` (low) → glm `glm-5.3` |
+| Rédaction du CV (`cv_creator`) | codex_cli `gpt-5.6-luna` (medium) → glm `glm-5.3` → deepseek `deepseek-v4-flash` |
+| Vérification de véracité (`cv_truth_checker`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-luna` (medium) → glm `glm-5.3` |
+| Juge qualité (`cv_quality_checker`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-luna` (medium) → glm `glm-5.3` |
+| Correction (révision) (`cv_style_reviser`) | codex_cli `gpt-5.6-luna` (medium) → glm `glm-5.3` → deepseek `deepseek-v4-flash` |
+| Lettre de motivation (`agent_redacteur_lettres`) | codex_cli `gpt-5.6-luna` (medium) → glm `glm-5.3` → deepseek `deepseek-v4-flash` |
+| Vérification d'entreprise (`company_verifier`) | deepseek `deepseek-v4-flash` → codex_cli `gpt-5.6-luna` (medium) → glm `glm-5.3` |
 | Adéquation d'agence (`agency_fit`) | deepseek `deepseek-v4-flash` → glm `glm-5.3` |
 <!-- routage:fin -->
 
@@ -113,7 +113,7 @@ test -S data/.cv_cli_bridge.sock && echo "socket OK"
 |---|---|---|
 | `CV_AI_PROVIDER_ORDER` | non défini | Surcharge globale désactivant le routage par rôle pour les agents du CV |
 | `JOB_AI_PROVIDER_ORDER` | non défini | Surcharge globale du routage du juge d'annonces |
-| `AI_CODEX_SOL_MODEL` | `gpt-5.6-sol` | Modèle Codex demandé par les rôles faible, moyen et élevé |
+| `AI_CODEX_SOL_MODEL` | `gpt-5.6-luna` | Modèle Codex demandé par les rôles faible, moyen et élevé |
 | `AI_CLAUDE_SONNET_MODEL` | `sonnet` | Alias ou nom complet Claude Sonnet |
 | `AI_CLAUDE_OPUS_MODEL` | `opus` | Alias ou nom complet Claude Opus 5 |
 | `JOB_DEEPSEEK_MODEL` | `deepseek-v4-flash` | Modèle DeepSeek pour le filtrage des annonces |
